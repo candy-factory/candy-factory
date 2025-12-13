@@ -1,0 +1,150 @@
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: "Noto Sans TC", sans-serif;
+  color: white;
+}
+
+/* ==========================
+   Canvas 層級調整
+========================== */
+#webgl-break {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#pageWrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+/* ==========================
+   點擊糖果提示（初始）
+========================== */
+#clickCandyHint {
+  position: fixed;
+  bottom: 160px;
+
+  width: 100%;
+  text-align: center;
+
+  font-size: 24px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.85);
+
+  opacity: 0;
+  z-index: 20;
+  pointer-events: none;
+
+  animation: clickHintFloat 2.2s ease-in-out infinite;
+}
+
+/* 漂浮感 */
+@keyframes clickHintFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================
+   心靈雞湯文字
+========================== */
+#soulText {
+  position: fixed;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 360px;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#soulText h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+#soulText p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+/* ==========================
+   返回上一頁
+========================== */
+#backArea {
+  position: fixed;
+  right: 8%;
+  bottom: 8%;
+  z-index: 15;
+  pointer-events: none; /* 預設不吃滑鼠 */
+}
+
+#backButton {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  font-size: 20px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0; /* 預設隱藏 */
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* 出現時淡入上移 */
+#backArea.show #backButton {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* hover 動畫 */
+#backButton:hover {
+  background: #e6e6e6;
+  transform: translateY(-2px);
+}
+
+/* ==========================
+   點擊後繼續
+========================== */
+#continueHint {
+  position: fixed;
+  bottom: 40px;
+  width: 100%;
+  text-align: center;
+  font-size: 22px;
+  opacity: 0;
+  z-index: 20;
+}
+
+#continueHint.hidden {
+  opacity: 0 !important;
+}
+
+/* ==========================
+   ⭐ Page Transition 遮罩（B 過場）
+========================== */
+#pageTransition {
+  position: fixed;
+  inset: 0;
+  background: black;
+  transform: translateY(-100%); /* 從上面準備滑下來 */
+  z-index: 99999; /* 保證最高 */
+}
