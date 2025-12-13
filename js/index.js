@@ -153,6 +153,7 @@ renderTarget.depthTexture.type = THREE.UnsignedShortType;
 
 const svgLoader = new SVGLoader();
 let svgGroup = new THREE.Group();
+
 svgLoader.load("/candy-factory/assets/svg/logo.svg", (data) => {
   data.paths.forEach((path) => {
     const shapes = SVGLoader.createShapes(path);
