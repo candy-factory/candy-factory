@@ -1,3 +1,4 @@
+console.log("BASE =", BASE);
 const BASE = "/candy-factory";
 
 import * as THREE from "https://esm.sh/three";
