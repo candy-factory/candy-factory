@@ -185,10 +185,10 @@ const gltfLoader = new GLTFLoader();
 const bubbles = [];
 
 const bubbleUrls = [
-  getInfoData(0).url || "./html/shop.html",
-  getInfoData(1).url || "./html/shop.html",
-  getInfoData(2).url || "./html/contact.html",
-  getInfoData(3).url || "./html/about.html",
+  getInfoData(0).url || "../html/shop.html",
+  getInfoData(1).url || "../html/shop.html",
+  getInfoData(2).url || "../html/contact.html",
+  getInfoData(3).url || "../html/about.html",
   "music",
 ];
 
