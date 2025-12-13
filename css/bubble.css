@@ -1,0 +1,330 @@
+#bubble-info {
+  position: absolute;
+  max-width: 340px;
+  padding: 20px 26px;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 16px;
+  color: white;
+  backdrop-filter: blur(10px);
+  transition: opacity 0.35s ease;
+  z-index: 20;
+  text-align: center;
+  display: none;
+}
+
+.info-title {
+  font-size: 24px;
+  margin-bottom: 2px;
+  font-weight: bold;
+}
+
+.info-text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.info-more {
+  width: 100%;
+  padding: 8px 0 10px 0;
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid white;
+  border-radius: 999px;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.info-more:hover {
+  background: white;
+  color: black;
+}
+
+.info-more:active {
+  transform: scale(0.95);
+  background: #cfcfcf;
+  border-color: #cfcfcf;
+}
+
+.bubble-hint {
+  position: fixed;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 20;
+}
+
+.label {
+  position: absolute;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  font-size: 13px;
+  color: white;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 30;
+
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.sound-panel {
+  position: absolute;
+  left: 250px;
+  top: 380px;
+  transform: translate(-50%, -50%);
+  width: 200px;
+
+  padding: 16px 18px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  color: white;
+  font-size: 14px;
+
+  display: none;
+  z-index: 2000;
+}
+
+.sound-panel.visible {
+  display: block;
+  opacity: 1;
+}
+.sound-panel.hidden {
+  display: block;
+  opacity: 0;
+}
+
+.sound-title {
+  font-size: 24px;
+  margin-bottom: 15px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.sound-ui {
+  margin-top: 14px;
+  padding: 16px 14px;
+  border-radius: 16px;
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px) saturate(140%);
+
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.12),
+    inset 0 0 28px rgba(255, 255, 255, 0.15);
+}
+
+.sound-label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+.mute-btn,
+.sound-btn {
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: 2px solid white;
+  border-radius: 999px;
+  color: white;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+/**.mute-btn:hover,
+.sound-btn:hover {
+  background: white;
+  color: black;
+}
+
+.mute-btn:active,
+.sound-btn:active {
+  transform: scale(0.95);
+  background: #cfcfcf;
+  border-color: #cfcfcf;
+}**/
+
+.sound-panel input[type="range"] {
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: transparent;
+  border: 2px solid white;
+  box-sizing: border-box;
+  padding: 0 10px;
+
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  margin: 0 0 10px 0;
+
+  transition: background-color 0.2s ease;
+}
+
+/* Hover 背景反白 */
+.sound-panel input[type="range"]:hover {
+  background: white;
+}
+
+/* ===== Chrome / Edge slider track ===== */
+
+.sound-panel input[type="range"]::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+  border-radius: 999px;
+}
+
+/* ===== Chrome / Edge 預設黑色滑塊 ===== */
+
+.sound-panel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+
+  background: rgb(255, 255, 255); /* ✅ 實心黑色 */
+  border: none; /* ✅ 移除邊框 */
+  box-shadow: none; /* ✅ 移除發光 */
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover → 滑塊白色 */
+
+.sound-panel input[type="range"]:hover::-webkit-slider-thumb {
+  background: rgb(0, 0, 0);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  transform: scale(1.1);
+}
+
+/* ===== 與按鈕統一間距 ===== */
+
+.sound-panel input[type="range"],
+.mute-btn,
+.sound-btn {
+  margin-bottom: 10px;
+}
+
+/* === Checkbox 膠囊化 === */
+
+/* ===== 膠囊 checkbox 按鈕（發光版） ===== */
+
+/* ===== 膠囊 checkbox 按鈕（彩虹發光版） ===== */
+
+.checkbox-btn {
+  width: 100%;
+  padding: 10px 0;
+
+  border: 2px solid white;
+  border-radius: 999px;
+  background: transparent;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+
+  position: relative;
+  overflow: hidden;
+
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+/* 隱藏原本 checkbox */
+.checkbox-btn input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 文字 */
+.checkbox-btn span {
+  width: 100%;
+  text-align: center;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover（未勾選） */
+.checkbox-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* === 彩虹光暈底層 === */
+.checkbox-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    90deg,
+    #ff3cac,
+    #784ba0,
+    #2b86c5,
+    #00ffd5,
+    #ffe600,
+    #ff8c00,
+    #ff3cac
+  );
+  background-size: 300% 300%;
+  filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: rainbowGlow 3s linear infinite;
+  z-index: 0;
+}
+
+/* ✅ 開啟時：彩虹發光 */
+.checkbox-btn:has(input:checked)::before {
+  opacity: 1;
+}
+
+/* ✅ 開啟時：本體改白底黑字 */
+.checkbox-btn:has(input:checked) {
+  background: white;
+  color: black;
+}
+
+/* ✅ 開啟 + Hover：淡灰底 */
+.checkbox-btn:has(input:checked):hover {
+  background: #cfcfcf;
+}
+
+/* Active 壓感 */
+.checkbox-btn:active {
+  transform: scale(0.95);
+}
+
+/* 🌈 彩虹動畫 */
+@keyframes rainbowGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
