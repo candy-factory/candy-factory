@@ -1,9 +1,9 @@
-const BASE = location.hostname.includes("github.io") ? "/candy-factory" : "";
-
 import * as THREE from "https://esm.sh/three";
 import { SVGLoader } from "https://esm.sh/three/examples/jsm/loaders/SVGLoader.js";
 import { GLTFLoader } from "https://esm.sh/three/examples/jsm/loaders/GLTFLoader.js";
 import { gsap } from "https://esm.sh/gsap";
+
+const BASE = location.hostname.includes("github.io") ? "/candy-factory" : "";
 
 let infoFollowLock = false;
 let activeBubble = null;
