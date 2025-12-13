@@ -151,31 +151,28 @@ renderTarget.depthTexture.type = THREE.UnsignedShortType;
 
 const svgLoader = new SVGLoader();
 let svgGroup = new THREE.Group();
-svgLoader.load(
-  new URL("../assets/svg/logo.svg", import.meta.url).href,
-  (data) => {
-    data.paths.forEach((path) => {
-      const shapes = SVGLoader.createShapes(path);
-      shapes.forEach((shape) => {
-        const mesh = new THREE.Mesh(
-          new THREE.ShapeGeometry(shape),
-          new THREE.MeshBasicMaterial({
-            color: path.color,
-            side: THREE.DoubleSide,
-          })
-        );
-        svgGroup.add(mesh);
-      });
+svgLoader.load("/candy-factory/assets/svg/logo.svg", (data) => {
+  data.paths.forEach((path) => {
+    const shapes = SVGLoader.createShapes(path);
+    shapes.forEach((shape) => {
+      const mesh = new THREE.Mesh(
+        new THREE.ShapeGeometry(shape),
+        new THREE.MeshBasicMaterial({
+          color: path.color,
+          side: THREE.DoubleSide,
+        })
+      );
+      svgGroup.add(mesh);
     });
+  });
 
-    const box = new THREE.Box3().setFromObject(svgGroup);
-    const center = box.getCenter(new THREE.Vector3());
-    svgGroup.position.x -= center.x;
-    svgGroup.scale.set(0.008, -0.008, 0.08);
-    svgGroup.position.set(-5.5, 3, 0);
-    scene.add(svgGroup);
-  }
-);
+  const box = new THREE.Box3().setFromObject(svgGroup);
+  const center = box.getCenter(new THREE.Vector3());
+  svgGroup.position.x -= center.x;
+  svgGroup.scale.set(0.008, -0.008, 0.08);
+  svgGroup.position.set(-5.5, 3, 0);
+  scene.add(svgGroup);
+});
 
 const bubbleInfoOffset = [
   { x: 70, y: 600 },
