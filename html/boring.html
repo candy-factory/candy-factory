@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candy Factory</title>
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/Boring.css" />
+   
+   
+  
+  </div>
+</section>
+
+  </head>
+
+  <body>
+    <!-- Loading -->
+    <div id="loading-screen">
+      <img src="../assets/gif/Loading.gif" id="loader-gif" />
+    </div>
+
+    <!-- Nav -->
+    <div class="nav">
+      <div class="logo-group">
+        <a href="index.html">
+          <img src="../assets/img/CANDY FACTORY-LOGO-1.png" class="logo-img" />
+        </a>
+      </div>
+      <div class="menu">
+        <a href="about.html">ABOUT</a>
+        <a href="shop.html">SHOP</a>
+        <a href="contact.html">CONTACT</a>
+      </div>
+    </div>
+
+     <!-- Hint -->
+    <!-- 操作說明按鈕 -->
+<button class="hint-btn" id="openHint">操作說明</button>
+
+<!-- 彈出視窗 -->
+<div class="hint-modal" id="hintModal">
+  <div class="hint-modal__content">
+    <button class="hint-modal__close" id="closeHint">×</button>
+    <h3>模型操作說明</h3>
+    <p>
+  -可使用滑鼠滾輪縮放<br />
+-長按並左右拖曳可旋轉模型
+    </p>
+  </div>
+</div>
+
+
+    <!-- Layout -->
+    <div class="page-layout">
+      <!-- Left: 3D 模型 -->
+      <div class="left-view">
+        <canvas id="webgl"></canvas>
+      </div>
+
+      <!-- Right: 資訊卡 -->
+      <div class="right-info">
+        <div class="info-card" id="info-card">
+          <h1>無聊 BORING CANDY</h1>
+          <h3>成分</h3>
+          <p>空氣：100%純天然不知道<br>哪來的哈欠：會傳染
+</p>
+
+          <h3>效果</h3>
+          <p>
+            思考人生意義模式：別想了，想不通的<br>
+            打掃機器人模式：五分鐘後停止
+          </p>
+          <h3>食用說明</h3>
+          <p>當你看到這行字，你已經吃不到糖果了——不好笑嗎？
+那很好了，連情緒都懶得顯示
+絕對不是我不好笑
+</p>
+
+          <h3>保存方式</h3>
+          <p>擺爛</p>
+          <!-- 購買按鈕 -->
+<div class="buy-section">
+  <a href="../html/tear-boring.html" class="buy-btn">手刀購買</a>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D 模型 -->
+    <script type="module" src="../js/Boring.js"></script>
+    
+    <!-- 卡牌晃動 -->
+    <script>
+      (function () {
+        const card = document.getElementById("info-card");
+        if (!card) return;
+
+        let tRX = 0, tRY = 0, cRX = 0, cRY = 0, raf = null;
+        const MAX = 6, EASE = 0.12;
+
+        function anim() {
+          cRX += (tRX - cRX) * EASE;
+          cRY += (tRY - cRY) * EASE;
+          card.style.setProperty("--tilt-rx", cRX + "deg");
+          card.style.setProperty("--tilt-ry", cRY + "deg");
+          if (Math.abs(cRX - tRX) > 0.1 || Math.abs(cRY - tRY) > 0.1)
+            raf = requestAnimationFrame(anim);
+          else raf = null;
+        }
+
+        function move(e) {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          tRY = x * MAX * 2;
+          tRX = -y * MAX * 2;
+          if (!raf) anim();
+        }
+        function leave() {
+          tRX = 0;
+          tRY = 0;
+          if (!raf) anim();
+        }
+
+        card.addEventListener("mousemove", move);
+        card.addEventListener("mouseleave", leave);
+      })();
+      
+  
+</script>
+   <script>
+  const openHint = document.getElementById("openHint");
+  const closeHint = document.getElementById("closeHint");
+  const hintModal = document.getElementById("hintModal");
+
+  openHint.addEventListener("click", () => {
+    hintModal.style.display = "flex";
+  });
+
+  closeHint.addEventListener("click", () => {
+    hintModal.style.display = "none";
+  });
+
+  // 點背景也可以關
+  hintModal.addEventListener("click", (e) => {
+    if (e.target === hintModal) {
+      hintModal.style.display = "none";
+    }
+  });
+  
+</script>
+<script>
+  // 第一次進頁自動顯示操作說明
+  const hasSeenHint = localStorage.getItem("anxietyHintSeen");
+
+  if (!hasSeenHint) {
+    // 稍微延遲一下，等畫面穩定再跳出
+    setTimeout(() => {
+      hintModal.style.display = "flex";
+    }, 600);
+
+   localStorage.setItem("candyFactoryHintSeen", "true");
+  }
+</script>
+    </script>
+     <!-- 其他糖果卡牌 -->
+<section class="more-candy">
+  <h2 class="more-candy__title">其他糖果</h2>
+
+  <div class="card-grid">
+    <!-- boring -->
+    <a class="candy-card" href="boring.html">
+      <div class="candy-card__imgwrap">
+        <img src="../assets/img/boring.png" alt="無聊 BORING CANDY" />
+      </div>
+      <div class="candy-card__meta">
+        
+        <span>LEARN MORE<br/>INFO</span>
+      </div>
+    </a>
+
+    <!-- anxiety -->
+    <a class="candy-card" href="anxiety.html">
+      <div class="candy-card__imgwrap">
+        <img src="../assets/img/anxiety.png" alt="焦慮 ANXIETY CANDY" />
+      </div>
+      <div class="candy-card__meta">
+        
+        <span>LEARN MORE<br/>INFO</span>
+      </div>
+    </a>
+
+    <!--HAPPY -->
+    <a class="candy-card" href="happy.html">
+      <div class="candy-card__imgwrap">
+        <img src="../assets/img/happy.png" alt="快樂 HAPPY CANDY" />
+      </div>
+      <div class="candy-card__meta">
+        
+        <span>LEARN MORE<br/>INFO</span>
+      </div>
+    </a>
+     
+    <!--SAD -->
+    <a class="candy-card" href="sad.html">
+      <div class="candy-card__imgwrap">
+        <img src="../assets/img/sad.png" alt="難過 SAD CANDY" />
+      </div>
+      <div class="candy-card__meta">
+        
+        <span>LEARN MORE<br/>INFO</span>
+      </div>
+    </a>
+     <!--UPSET -->
+    <a class="candy-card" href="upset.html">
+      <div class="candy-card__imgwrap">
+        <img src="../assets/img/upset.png" alt="沮喪 UPSET CANDY" />
+      </div>
+      <div class="candy-card__meta">
+        
+        <span>LEARN MORE<br/>INFO</span>
+      </div>
+    </a>
+<!--TIRED -->
+    <a class="candy-card" href="tired.html">
+      <div class="candy-card__imgwrap">
+        <img src="../assets/img/tired.png" alt="疲憊 TIRED CANDY" />
+      </div>
+      <div class="candy-card__meta">
+        
+        <span>LEARN MORE<br/>INFO</span>
+      </div>
+    </a>
+
+  </body>
+</html>
