@@ -1,0 +1,182 @@
+.hero {
+  font-size: medium;
+  font-weight: normal;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-stage {
+  position: relative;
+  width: 600px;
+  min-height: 200px;
+}
+
+.text {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease;
+  width: 100%;
+  text-align: center;
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+.text.active {
+  opacity: 1;
+}
+
+.scroll-hint {
+  position: fixed;
+  bottom: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  animation: float 2s infinite ease-in-out;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.scroll-hint.hide {
+  opacity: 0;
+}
+
+/* 輕微漂浮動畫 */
+@keyframes float {
+  0% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -8px);
+  }
+  100% {
+    transform: translate(-50%, 0);
+  }
+}
+
+.float-item {
+  position: absolute;
+  pointer-events: none; /* 不擋點擊 */
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* 各自給不同的節奏與路徑 */
+.f1 {
+  top: 120px;
+  left: 150px;
+  width: 200px;
+  animation: float1 9s infinite ease-in-out, spin1 18s linear infinite;
+}
+
+.f2 {
+  top: 450px;
+  left: 300px;
+  width: 150px;
+  animation: float2 11s infinite ease-in-out, spin2 22s linear infinite;
+}
+
+.f3 {
+  bottom: 160px;
+  left: 1100px;
+  width: 250px;
+  animation: float3 13s infinite ease-in-out, spin3 26s linear infinite;
+}
+
+/* 漂浮 */
+@keyframes float1 {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes float2 {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(18px, -16px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes float3 {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-16px, -40px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* 旋轉 */
+@keyframes spin1 {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes spin2 {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: -360deg;
+  }
+}
+@keyframes spin3 {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+.enter-shop {
+  margin-top: 24px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.enter-shop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.shop-btn {
+  display: inline-block;
+  padding: 12px 32px;
+  border: 2px solid white;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  border-radius: 999px;
+}
+
+.shop-btn:hover {
+  background: white;
+  color: black;
+}
+
+.text-spacer {
+  height: 160px; /* 可微調，這就是文字區塊高度 */
+}
