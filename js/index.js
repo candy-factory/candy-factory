@@ -58,7 +58,7 @@ renderer.setSize(sizes.width, sizes.height);
 
 renderer.physicallyCorrectLights = true;
 
-const bgm = new Audio("/candy-factory/assets/sounds/Tech Glow.mp3");
+const bgm = new Audio(`${BASE}/assets/sounds/Tech Glow.mp3`);
 bgm.loop = true;
 bgm.volume = 0.6;
 let bgmStarted = false;
@@ -154,7 +154,7 @@ renderTarget.depthTexture.type = THREE.UnsignedShortType;
 const svgLoader = new SVGLoader();
 let svgGroup = new THREE.Group();
 
-svgLoader.load("/candy-factory/assets/svg/logo.svg", (data) => {
+svgLoader.load(`${BASE}/assets/svg/logo.svg`, (data) => {
   data.paths.forEach((path) => {
     const shapes = SVGLoader.createShapes(path);
     shapes.forEach((shape) => {
