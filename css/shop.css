@@ -1,0 +1,271 @@
+body {
+  background-color: #000;
+}
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000; /* 想換白底就改 #fff */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+
+  animation: hideLoader 5s forwards; /* 停留 5 秒 */
+}
+
+#loader-gif {
+  width: 100vh; /* 看你 GIF 尺寸調 */
+  height: auto;
+}
+/* Canvas */
+#webgl-shop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Hover Label */
+#candy-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  background: none;
+  color: white;
+  font-size: 42px;
+  font-weight: 900;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -150%);
+  transition: opacity 0.15s ease;
+  z-index: 20;
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 1);
+}
+
+/* Arrows */
+.arrow-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 58px;
+  height: 58px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transition: 0.25s ease;
+  opacity: 0;
+}
+
+.arrow-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.arrow-btn.left {
+  left: 40px;
+}
+
+.arrow-btn.right {
+  right: 40px;
+}
+
+.arrow-btn .material-symbols-outlined {
+  color: white;
+  font-size: 40px;
+}
+
+/* ===== Modal ===== */
+.candy-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 9999;
+}
+
+.candy-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===============================
+   🟣 Modal 外框設定（改這裡改寬度）
+   =============================== */
+/* ===== Modal ===== */
+/* ===== Modal ===== */
+.candy-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 9999;
+}
+
+.candy-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content img {
+  width: 300px;
+}
+/* === Modal Content === */
+.modal-content {
+  display: flex;
+  gap: 48px; /* 圖與文字間距更大 */
+  padding: 48px 64px; /* 整體內距更大 */
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 1);
+
+  max-width: 900px; /* 👈 讓整體 modal 變寬 */
+  width: 90%; /* RWD */
+}
+
+/* 左側圖片 */
+.modal-content img {
+  width: 320px; /* 圖更大 */
+}
+
+/* 右側文字區 */
+.modal-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left; /* 👈 文字靠左更自然，如需靠右可改 right */
+}
+
+/* 標題（變大） */
+#modal-title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* 內文（變大） */
+#modal-desc {
+  font-size: 22px;
+  line-height: 1.6;
+  opacity: 0.9;
+  max-width: 420px; /* 讓內文更集中 */
+}
+
+/* 按鈕 */
+.modal-btn {
+  margin-top: 12px;
+  padding: 16px 28px;
+  font-size: 22px; /* 按鈕維持中等大小 */
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.modal-btn:hover {
+  background: #e5e5e5;
+}
+#cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* ⭐ 不阻擋滑鼠 */
+  z-index: 2; /* ⭐ 在 WebGL 上面 */
+}
+.shop-intro {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.7;
+  color: white;
+  font-weight: 300;
+  z-index: 20;
+  pointer-events: none;
+
+  /* ⭐ 初始透明，用於淡入動畫 */
+  opacity: 0;
+  animation: introFadeIn 2.2s ease-out forwards,
+    introFloat 4s ease-in-out infinite alternate;
+}
+
+/* ⭐ 淡入動畫 */
+@keyframes introFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0px);
+  }
+}
+
+/* ⭐ 緩慢上下浮動，像官網 hero 動畫 */
+@keyframes introFloat {
+  0% {
+    transform: translate(-50%, 0px);
+  }
+  100% {
+    transform: translate(-50%, -10px);
+  }
+}
+
+@media (max-width: 900px) {
+  .shop-intro {
+    font-size: 16px;
+    width: 75%;
+    top: 30%;
+  }
+}
+
+.shop-intro p {
+  position: absolute;
+  top: 100%; /* 調整垂直位置 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%; /* 你紅框差不多就是這寬度 */
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.7;
+  color: white;
+  font-weight: 300;
+  z-index: 99; /* 比 3D Canvas 更前面 */
+  pointer-events: none; /* 不阻擋滑鼠操作 */
+  opacity: 1;
+}
+
+#pageWrap {
+  position: fixed;
+  inset: 0;
+  transform: translateY(100%); /* ⭐ 一開始藏在畫面下方 */
+  z-index: 10;
+}
