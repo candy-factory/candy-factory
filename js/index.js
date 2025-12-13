@@ -56,7 +56,7 @@ renderer.setSize(sizes.width, sizes.height);
 
 renderer.physicallyCorrectLights = true;
 
-const bgm = new Audio("../assets/sounds/Tech Glow.mp3");
+const bgm = new Audio("/candy-factory/assets/sounds/Tech Glow.mp3");
 bgm.loop = true;
 bgm.volume = 0.6;
 let bgmStarted = false;
@@ -513,7 +513,7 @@ vec2 refractInner = n.xy * uInnerRefraction * px;
 }
 `;
 
-gltfLoader.load("../assets/models/bubble.glb", (gltf) => {
+gltfLoader.load("/candy-factory/assets/models/bubble.glb", (gltf) => {
   for (let i = 0; i < bubbleConfigs.length; i++) {
     const bubbleClone = gltf.scene.clone();
     const cfg = bubbleConfigs[i];
