@@ -1,0 +1,104 @@
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: large;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.link-group {
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.media-btn img {
+  height: 26px;
+}
+
+.media-btn.donate img {
+  height: 27px;
+}
+
+.media-btn {
+  border: 2px solid white;
+  border-radius: 999px;
+  height: 40px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.2s ease, transform 0.15s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Hover */
+.media-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.media-btn:hover img {
+  filter: invert(1);
+}
+
+/* Pressed */
+.media-btn:active {
+  background: #cfcfcf;
+  transform: scale(0.95);
+  border-color: #cfcfcf;
+}
+
+/* Disabled */
+.media-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Warning */
+.media-btn.warning {
+  border-color: #ff0004;
+}
+
+.media-btn.warning:hover {
+  background: #ff0004;
+  border-color: #ff0004;
+}
+
+/* 金幣雨容器 */
+.money-rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* 金幣 */
+.money {
+  position: absolute;
+  top: -30px;
+  font-size: 22px;
+  animation: fall linear forwards;
+  user-select: none;
+}
+
+/* 金幣落下動畫 */
+@keyframes fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
