@@ -66,12 +66,10 @@ body {
   justify-content: space-between;
   align-items: center;
   z-index: 999;
-  user-select: none;
 }
 
 .logo-img {
   height: 40px;
-  user-select: none;
 }
 
 .menu a {
@@ -81,7 +79,6 @@ body {
   margin-left: 16px;
   border-radius: 999px;
   transition: 0.2s;
-  user-select: none;
 }
 
 .menu a:hover {
