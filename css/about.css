@@ -11,7 +11,6 @@
   position: relative;
   width: 600px;
   min-height: 200px;
-  user-select: none;
 }
 
 .text {
@@ -22,7 +21,6 @@
   text-align: center;
   line-height: 1.8;
   font-size: 18px;
-  user-select: none;
 }
 
 .text.active {
@@ -40,7 +38,6 @@
   animation: float 2s infinite ease-in-out;
   transition: opacity 0.8s ease;
   pointer-events: none;
-  user-select: none;
 }
 
 .scroll-hint.hide {
@@ -66,7 +63,6 @@
   will-change: transform;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  user-select: none;
 }
 
 /* 各自給不同的節奏與路徑 */
@@ -174,7 +170,6 @@
   letter-spacing: 2px;
   transition: all 0.3s ease;
   border-radius: 999px;
-  user-select: none;
 }
 
 .shop-btn:hover {
