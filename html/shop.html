@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candy Factory</title>
+
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/shop.css" />
+    <link rel="icon" href="../assets/img/icon.png" />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+  </head>
+
+  <body>
+    <div id="pageWrap">
+      <canvas id="cursor-trail"></canvas>
+
+      <!--nav-->
+      <div class="nav">
+        <div class="logo-group">
+          <a href="index.html">
+            <img
+              src="../assets/img/CANDY FACTORY-LOGO-1.png"
+              alt="Candy Logo"
+              class="logo-img"
+            />
+          </a>
+        </div>
+        <div class="menu">
+          <a href="about.html">ABOUT</a>
+          <a href="shop.html">SHOP</a>
+          <a href="contact.html">CONTACT</a>
+        </div>
+      </div>
+      <!--nav end-->
+
+      <div class="shop-intro">
+        嗨！歡迎來到糖果商店，最近事情太多過得不順遂？<br />
+        沒關係，糖果都懂～來看看哪顆糖果最哈你吧！<br />
+        <p class="shop-guide">點擊糖果了解更多，點擊畫面左右變換糖果。</p>
+      </div>
+
+      <!-- Canvas 3D -->
+      <canvas id="webgl-shop"></canvas>
+
+      <!-- Arrows -->
+      <button id="arrow-left" class="arrow-btn left">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+
+      <button id="arrow-right" class="arrow-btn right">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>
+
+      <!-- Hover Label -->
+      <div id="candy-label">CLICK!!</div>
+
+      <!-- Modal -->
+      <div id="candy-modal" class="candy-modal">
+        <div class="modal-content">
+          <img id="modal-img" />
+
+          <div class="modal-text">
+            <h2 id="modal-title">TITLE</h2>
+            <p id="modal-desc">Description text...</p>
+
+            <button id="modal-btn" class="modal-btn">SEE DETAILS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END pageWrap -->
+
+    <script type="module" src="../js/shop.js"></script>
+  </body>
+</html>
