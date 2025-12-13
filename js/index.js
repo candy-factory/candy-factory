@@ -1,3 +1,5 @@
+const BASE = "/candy-factory";
+
 import * as THREE from "https://esm.sh/three";
 import { SVGLoader } from "https://esm.sh/three/examples/jsm/loaders/SVGLoader.js";
 import { GLTFLoader } from "https://esm.sh/three/examples/jsm/loaders/GLTFLoader.js";
@@ -513,7 +515,7 @@ vec2 refractInner = n.xy * uInnerRefraction * px;
 }
 `;
 
-gltfLoader.load("/candy-factory/assets/models/bubble.glb", (gltf) => {
+gltfLoader.load(`${BASE}/assets/models/bubble.glb`, (gltf) => {
   for (let i = 0; i < bubbleConfigs.length; i++) {
     const bubbleClone = gltf.scene.clone();
     const cfg = bubbleConfigs[i];
