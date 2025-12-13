@@ -1,5 +1,5 @@
-console.log("BASE =", BASE);
 const BASE = "/candy-factory";
+console.log("BASE =", BASE);
 
 import * as THREE from "https://esm.sh/three";
 import { SVGLoader } from "https://esm.sh/three/examples/jsm/loaders/SVGLoader.js";
